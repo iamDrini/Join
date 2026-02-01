@@ -1,0 +1,395 @@
+<!DOCTYPE html><html lang="en" style="font-size:16px"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Source: scripts/drag_and_drop.js</title><!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]--><script src="scripts/third-party/hljs.js" defer="defer"></script><script src="scripts/third-party/hljs-line-num.js" defer="defer"></script><script src="scripts/third-party/popper.js" defer="defer"></script><script src="scripts/third-party/tippy.js" defer="defer"></script><script src="scripts/third-party/tocbot.min.js"></script><script>var baseURL="/",locationPathname="";baseURL=(locationPathname=document.location.pathname).substr(0,locationPathname.lastIndexOf("/")+1)</script><link rel="stylesheet" href="styles/clean-jsdoc-theme.min.css"><svg aria-hidden="true" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="display:none"><defs><symbol id="copy-icon" viewbox="0 0 488.3 488.3"><g><path d="M314.25,85.4h-227c-21.3,0-38.6,17.3-38.6,38.6v325.7c0,21.3,17.3,38.6,38.6,38.6h227c21.3,0,38.6-17.3,38.6-38.6V124    C352.75,102.7,335.45,85.4,314.25,85.4z M325.75,449.6c0,6.4-5.2,11.6-11.6,11.6h-227c-6.4,0-11.6-5.2-11.6-11.6V124    c0-6.4,5.2-11.6,11.6-11.6h227c6.4,0,11.6,5.2,11.6,11.6V449.6z"/><path d="M401.05,0h-227c-21.3,0-38.6,17.3-38.6,38.6c0,7.5,6,13.5,13.5,13.5s13.5-6,13.5-13.5c0-6.4,5.2-11.6,11.6-11.6h227    c6.4,0,11.6,5.2,11.6,11.6v325.7c0,6.4-5.2,11.6-11.6,11.6c-7.5,0-13.5,6-13.5,13.5s6,13.5,13.5,13.5c21.3,0,38.6-17.3,38.6-38.6    V38.6C439.65,17.3,422.35,0,401.05,0z"/></g></symbol><symbol id="search-icon" viewBox="0 0 512 512"><g><g><path d="M225.474,0C101.151,0,0,101.151,0,225.474c0,124.33,101.151,225.474,225.474,225.474    c124.33,0,225.474-101.144,225.474-225.474C450.948,101.151,349.804,0,225.474,0z M225.474,409.323    c-101.373,0-183.848-82.475-183.848-183.848S124.101,41.626,225.474,41.626s183.848,82.475,183.848,183.848    S326.847,409.323,225.474,409.323z"/></g></g><g><g><path d="M505.902,476.472L386.574,357.144c-8.131-8.131-21.299-8.131-29.43,0c-8.131,8.124-8.131,21.306,0,29.43l119.328,119.328    c4.065,4.065,9.387,6.098,14.715,6.098c5.321,0,10.649-2.033,14.715-6.098C514.033,497.778,514.033,484.596,505.902,476.472z"/></g></g></symbol><symbol id="font-size-icon" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M11.246 15H4.754l-2 5H.6L7 4h2l6.4 16h-2.154l-2-5zm-.8-2L8 6.885 5.554 13h4.892zM21 12.535V12h2v8h-2v-.535a4 4 0 1 1 0-6.93zM19 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></symbol><symbol id="add-icon" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M11 11V5h2v6h6v2h-6v6h-2v-6H5v-2z"/></symbol><symbol id="minus-icon" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M5 11h14v2H5z"/></symbol><symbol id="dark-theme-icon" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M10 7a7 7 0 0 0 12 4.9v.1c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2h.1A6.979 6.979 0 0 0 10 7zm-6 5a8 8 0 0 0 15.062 3.762A9 9 0 0 1 8.238 4.938 7.999 7.999 0 0 0 4 12z"/></symbol><symbol id="light-theme-icon" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-2a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.515 4.929l1.414-1.414L7.05 5.636 5.636 7.05 3.515 4.93zM16.95 18.364l1.414-1.414 2.121 2.121-1.414 1.414-2.121-2.121zm2.121-14.85l1.414 1.415-2.121 2.121-1.414-1.414 2.121-2.121zM5.636 16.95l1.414 1.414-2.121 2.121-1.414-1.414 2.121-2.121zM23 11v2h-3v-2h3zM4 11v2H1v-2h3z"/></symbol><symbol id="reset-icon" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M18.537 19.567A9.961 9.961 0 0 1 12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10c0 2.136-.67 4.116-1.81 5.74L17 12h3a8 8 0 1 0-2.46 5.772l.997 1.795z"/></symbol><symbol id="down-icon" viewBox="0 0 16 16"><path fill-rule="evenodd" clip-rule="evenodd" d="M12.7803 6.21967C13.0732 6.51256 13.0732 6.98744 12.7803 7.28033L8.53033 11.5303C8.23744 11.8232 7.76256 11.8232 7.46967 11.5303L3.21967 7.28033C2.92678 6.98744 2.92678 6.51256 3.21967 6.21967C3.51256 5.92678 3.98744 5.92678 4.28033 6.21967L8 9.93934L11.7197 6.21967C12.0126 5.92678 12.4874 5.92678 12.7803 6.21967Z"></path></symbol><symbol id="codepen-icon" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M16.5 13.202L13 15.535v3.596L19.197 15 16.5 13.202zM14.697 12L12 10.202 9.303 12 12 13.798 14.697 12zM20 10.869L18.303 12 20 13.131V10.87zM19.197 9L13 4.869v3.596l3.5 2.333L19.197 9zM7.5 10.798L11 8.465V4.869L4.803 9 7.5 10.798zM4.803 15L11 19.131v-3.596l-3.5-2.333L4.803 15zM4 13.131L5.697 12 4 10.869v2.262zM2 9a1 1 0 0 1 .445-.832l9-6a1 1 0 0 1 1.11 0l9 6A1 1 0 0 1 22 9v6a1 1 0 0 1-.445.832l-9 6a1 1 0 0 1-1.11 0l-9-6A1 1 0 0 1 2 15V9z"/></symbol><symbol id="close-icon" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M12 10.586l4.95-4.95 1.414 1.414-4.95 4.95 4.95 4.95-1.414 1.414-4.95-4.95-4.95 4.95-1.414-1.414 4.95-4.95-4.95-4.95L7.05 5.636z"/></symbol><symbol id="menu-icon" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M3 4h18v2H3V4zm0 7h18v2H3v-2zm0 7h18v2H3v-2z"/></symbol></defs></svg></head><body data-theme="dark"><div class="sidebar-container"><div class="sidebar" id="sidebar"><div class="sidebar-items-container"><div class="sidebar-section-title with-arrow" data-isopen="false" id="sidebar-modules"><div>Modules</div><svg><use xlink:href="#down-icon"></use></svg></div><div class="sidebar-section-children-container"><div class="sidebar-section-children"><a href="module-AddTask_AssignedTo.html">AddTask/AssignedTo</a></div><div class="sidebar-section-children"><a href="module-AddTask_Category.html">AddTask/Category</a></div><div class="sidebar-section-children"><a href="module-AddTask_Main.html">AddTask/Main</a></div><div class="sidebar-section-children"><a href="module-AddTask_Subtasks.html">AddTask/Subtasks</a></div><div class="sidebar-section-children"><a href="module-Authentication_Animation.html">Authentication/Animation</a></div><div class="sidebar-section-children"><a href="module-Authentication_GuestLogin.html">Authentication/GuestLogin</a></div><div class="sidebar-section-children"><a href="module-Authentication_Login.html">Authentication/Login</a></div><div class="sidebar-section-children"><a href="module-Authentication_SignUp.html">Authentication/SignUp</a></div><div class="sidebar-section-children"><a href="module-Board_DragAndDrop.html">Board/DragAndDrop</a></div><div class="sidebar-section-children"><a href="module-Board_ModalAddTask.html">Board/ModalAddTask</a></div><div class="sidebar-section-children"><a href="module-Board_ModalAssignedTo.html">Board/ModalAssignedTo</a></div><div class="sidebar-section-children"><a href="module-Board_ModalCategory.html">Board/ModalCategory</a></div><div class="sidebar-section-children"><a href="module-Board_ModalEdit.html">Board/ModalEdit</a></div><div class="sidebar-section-children"><a href="module-Board_ModalEditSubtasks.html">Board/ModalEditSubtasks</a></div><div class="sidebar-section-children"><a href="module-Board_ModalSubtasks.html">Board/ModalSubtasks</a></div><div class="sidebar-section-children"><a href="module-Board_ModalView.html">Board/ModalView</a></div><div class="sidebar-section-children"><a href="module-Contacts_Main.html">Contacts/Main</a></div><div class="sidebar-section-children"><a href="module-Contacts_Modal.html">Contacts/Modal</a></div><div class="sidebar-section-children"><a href="module-Core_Utilities.html">Core/Utilities</a></div><div class="sidebar-section-children"><a href="module-Database.html">Database</a></div><div class="sidebar-section-children"><a href="module-Rendering_AddTask.html">Rendering/AddTask</a></div><div class="sidebar-section-children"><a href="module-Rendering_Board.html">Rendering/Board</a></div><div class="sidebar-section-children"><a href="module-Rendering_BoardCards.html">Rendering/BoardCards</a></div><div class="sidebar-section-children"><a href="module-Rendering_BoardTask.html">Rendering/BoardTask</a></div><div class="sidebar-section-children"><a href="module-Rendering_Contacts.html">Rendering/Contacts</a></div><div class="sidebar-section-children"><a href="module-Summary.html">Summary</a></div><div class="sidebar-section-children"><a href="module-Templates_AddTask.html">Templates/AddTask</a></div><div class="sidebar-section-children"><a href="module-Templates_Board.html">Templates/Board</a></div><div class="sidebar-section-children"><a href="module-Templates_Contacts.html">Templates/Contacts</a></div><div class="sidebar-section-children"><a href="module-UI_Header.html">UI/Header</a></div><div class="sidebar-section-children"><a href="module-Validation_Contact.html">Validation/Contact</a></div><div class="sidebar-section-children"><a href="module-Validation_FormValidation.html">Validation/FormValidation</a></div><div class="sidebar-section-children"><a href="module-Validation_Helpers.html">Validation/Helpers</a></div><div class="sidebar-section-children"><a href="module-Validation_SignUp.html">Validation/SignUp</a></div><div class="sidebar-section-children"><a href="module-Validation_Task.html">Validation/Task</a></div></div><div class="sidebar-section-title with-arrow" data-isopen="false" id="sidebar-global"><div>Global</div><svg><use xlink:href="#down-icon"></use></svg></div><div class="sidebar-section-children-container"><div class="sidebar-section-children"><a href="global.html#initLoginPage">initLoginPage</a></div></div></div></div></div><div class="navbar-container" id="VuAckcnZhf"><nav class="navbar"><div class="navbar-left-items"></div><div class="navbar-right-items"><div class="navbar-right-item"><button class="icon-button search-button" aria-label="open-search"><svg><use xlink:href="#search-icon"></use></svg></button></div><div class="navbar-right-item"><button class="icon-button theme-toggle" aria-label="toggle-theme"><svg><use class="theme-svg-use" xlink:href="#light-theme-icon"></use></svg></button></div><div class="navbar-right-item"><button class="icon-button font-size" aria-label="change-font-size"><svg><use xlink:href="#font-size-icon"></use></svg></button></div></div><nav></nav></nav></div><div class="toc-container"><div class="toc-content"><span class="bold">On this page</span><div id="eed4d2a0bfd64539bb9df78095dec881"></div></div></div><div class="body-wrapper"><div class="main-content"><div class="main-wrapper"><section id="source-page" class="source-page"><header><h1 id="title" class="has-anchor">scripts_drag_and_drop.js</h1></header><article><pre class="prettyprint source lang-js"><code>/**
+ * @fileoverview Drag and Drop Controller
+ * @description Manages drag and drop functionality for task cards on the Kanban board.
+ * @module Board/DragAndDrop
+ */
+
+/** @type {HTMLElement|null} */
+let draggedTask = null;
+
+/** @type {HTMLElement|null} */
+let dragPreview = null;
+
+/**
+ * Disables pointer events on all task cards except the dragged one.
+ */
+function disableCardPointerEvents() {
+  document.querySelectorAll(".task-card").forEach((card) => {
+    if (card !== draggedTask) {
+      card.style.pointerEvents = "none";
+    }
+  });
+}
+
+/**
+ * Re-enables pointer events on all task cards.
+ */
+function enableCardPointerEvents() {
+  document.querySelectorAll(".task-card").forEach((card) => {
+    card.style.pointerEvents = "auto";
+  });
+}
+
+/**
+ * Removes all drop indicators from the board.
+ */
+function removeAllDropIndicators() {
+  document
+    .querySelectorAll(".drag-drop-indicator")
+    .forEach((el) => el.remove());
+}
+
+/**
+ * Shows a drop indicator at the end of a column.
+ * @param {HTMLElement} column - The column to show the indicator in
+ */
+function showDropIndicator(column) {
+  if (!column || column.querySelector(".drag-drop-indicator")) return;
+  const indicator = document.createElement("div");
+  indicator.classList.add("drag-drop-indicator");
+  column.appendChild(indicator);
+}
+
+/**
+ * Shows drop indicators in all columns except the source column.
+ * All columns get indicators to show they can receive the dragged task.
+ * @param {HTMLElement} sourceColumn - The column where the drag started
+ */
+function showAdjacentDropIndicators(sourceColumn) {
+  const columns = Array.from(document.querySelectorAll(".column-content"));
+
+  columns.forEach((column) => {
+    if (column !== sourceColumn) {
+      column.classList.add("drag-over");
+      showDropIndicator(column);
+    }
+  });
+}
+
+/**
+ * Highlights the hovered column and dims others during drag.
+ * @param {HTMLElement} hoveredColumn - The currently hovered column
+ * @param {HTMLElement} sourceColumn - The column where the drag started
+ */
+function updateDropIndicatorHighlight(hoveredColumn, sourceColumn) {
+  const columns = document.querySelectorAll(".column-content");
+
+  columns.forEach((col) => {
+    const indicator = col.querySelector(".drag-drop-indicator");
+    if (indicator) {
+      if (col === hoveredColumn) {
+        indicator.classList.add("drag-drop-indicator-active");
+      } else {
+        indicator.classList.remove("drag-drop-indicator-active");
+      }
+    }
+  });
+}
+
+/**
+ * Finds the column element under a given point.
+ * @param {number} x - X coordinate
+ * @param {number} y - Y coordinate
+ * @returns {HTMLElement|null}
+ */
+function getColumnAtPoint(x, y) {
+  const elements = document.elementsFromPoint(x, y);
+  for (const el of elements) {
+    if (el.classList.contains("column-content")) {
+      return el;
+    }
+    const column = el.closest(".column-content");
+    if (column) return column;
+  }
+  return null;
+}
+
+/**
+ * Initializes drag &amp; drop for all task cards and columns.
+ */
+function initDragAndDrop() {
+  const taskCards = document.querySelectorAll(".task-card");
+  taskCards.forEach((card) => {
+    // Desktop drag events only - mobile uses move menu
+    card.addEventListener("dragstart", handleDragStart);
+    card.addEventListener("dragend", handleDragEnd);
+  });
+
+  const columns = document.querySelectorAll(".column-content");
+  const statuses = ["todo", "inprogress", "awaitfeedback", "done"];
+  columns.forEach((column, index) => {
+    column.dataset.status = statuses[index];
+    column.addEventListener("dragover", handleDragOver);
+    column.addEventListener("dragenter", handleDragEnter);
+    column.addEventListener("dragleave", handleDragLeave);
+    column.addEventListener("drop", handleDrop);
+  });
+}
+
+/**
+ * Sets an empty drag image to use custom preview.
+ *
+ * @param {DragEvent} e - The drag event
+ */
+function setEmptyDragImage(e) {
+  const emptyImg = new Image();
+  emptyImg.src =
+    "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+  e.dataTransfer.setDragImage(emptyImg, 0, 0);
+}
+
+/**
+ * Creates and positions the drag preview element.
+ *
+ * @param {DragEvent} e - The drag event
+ */
+function createDragPreview(e) {
+  const rect = draggedTask.getBoundingClientRect();
+  dragPreview = draggedTask.cloneNode(true);
+  dragPreview.classList.add("drag-preview");
+  dragPreview.style.width = rect.width + "px";
+  dragPreview.style.left = e.clientX - rect.width / 2 + "px";
+  dragPreview.style.top = e.clientY - 30 + "px";
+  document.body.appendChild(dragPreview);
+}
+
+/**
+ * Handles the start of dragging a task card.
+ *
+ * @param {DragEvent} e - The drag event
+ */
+function handleDragStart(e) {
+  draggedTask = e.target;
+  setEmptyDragImage(e);
+  createDragPreview(e);
+
+  draggedTask.classList.add("dragging");
+  draggedTask.classList.add("drag-start-pop");
+  document.addEventListener("dragover", handleDragMove);
+  disableCardPointerEvents();
+
+  const sourceColumn = draggedTask.closest(".column-content");
+  if (sourceColumn) showAdjacentDropIndicators(sourceColumn);
+
+  e.dataTransfer.setData("text/plain", draggedTask.dataset.taskId);
+  e.dataTransfer.effectAllowed = "move";
+}
+
+/**
+ * Updates the drag preview position while dragging.
+ * @param {DragEvent} e
+ */
+function handleDragMove(e) {
+  if (dragPreview) {
+    dragPreview.style.left = e.clientX - dragPreview.offsetWidth / 2 + "px";
+    dragPreview.style.top = e.clientY - 30 + "px";
+  }
+}
+
+/**
+ * Cleans up drag preview and dragged task state.
+ */
+function cleanupDragState() {
+  if (dragPreview) {
+    dragPreview.remove();
+    dragPreview = null;
+  }
+  if (draggedTask) {
+    draggedTask.classList.remove("dragging");
+    draggedTask.classList.remove("drag-start-pop");
+  }
+  draggedTask = null;
+}
+
+/**
+ * Handles the end of dragging (drop or cancel).
+ *
+ * @param {DragEvent} e - The drag event
+ */
+function handleDragEnd(e) {
+  document.removeEventListener("dragover", handleDragMove);
+  cleanupDragState();
+  enableCardPointerEvents();
+  removeAllDropIndicators();
+  document.querySelectorAll(".column-content").forEach((col) => {
+    col.classList.remove("drag-over");
+  });
+}
+
+/**
+ * Allows dropping by preventing default behavior.
+ * @param {DragEvent} e
+ */
+function handleDragOver(e) {
+  e.preventDefault();
+  e.dataTransfer.dropEffect = "move";
+}
+
+/**
+ * Highlights the column when a card enters.
+ * @param {DragEvent} e
+ */
+function handleDragEnter(e) {
+  e.preventDefault();
+  const column = e.currentTarget;
+
+  // Highlight the active indicator in this column
+  const sourceColumn = draggedTask?.closest(".column-content");
+  updateDropIndicatorHighlight(column, sourceColumn);
+}
+
+/**
+ * Removes highlight when a card leaves the column.
+ * @param {DragEvent} e
+ */
+function handleDragLeave(e) {
+  const column = e.currentTarget;
+  if (!column.contains(e.relatedTarget)) {
+    // Remove active highlight but keep the indicator
+    const indicator = column.querySelector(".drag-drop-indicator");
+    if (indicator) {
+      indicator.classList.remove("drag-drop-indicator-active");
+    }
+  }
+}
+
+/**
+ * Handles dropping a task card into a column and updates Firebase.
+ * @param {DragEvent} e
+ */
+async function handleDrop(e) {
+  e.preventDefault();
+
+  const column = e.currentTarget;
+  column.classList.remove("drag-over");
+  removeAllDropIndicators();
+
+  const taskId = e.dataTransfer.getData("text/plain");
+  if (!taskId) return;
+
+  const newStatus = column.dataset.status;
+
+  try {
+    await updateTask(taskId, { status: newStatus });
+    await renderAllTasks();
+  } catch (error) {
+    console.error("Error updating task status:", error);
+    alert("Task could not be moved. Please try again.");
+  }
+}
+
+/** @type {string|null} */
+let currentMoveTaskId = null;
+
+/** @type {string|null} */
+let currentMoveTaskStatus = null;
+
+/**
+ * Gets the current status of a task by its ID.
+ *
+ * @param {string} taskId - The task ID
+ * @returns {string|null} The status or null
+ */
+function getTaskCurrentStatus(taskId) {
+  const taskCard = document.querySelector(`[data-task-id="${taskId}"]`);
+  const column = taskCard?.closest(".column-content");
+  return column?.dataset?.status || null;
+}
+
+/**
+ * Highlights the current status option in the move menu.
+ *
+ * @param {string|null} currentStatus - The current status
+ */
+function highlightCurrentStatusOption(currentStatus) {
+  const menuOptions = document.querySelectorAll(".move-menu-option");
+  menuOptions.forEach((option) => {
+    if (option.dataset.status === currentStatus) {
+      option.classList.add("current-status");
+    } else {
+      option.classList.remove("current-status");
+    }
+  });
+}
+
+/**
+ * Positions the move menu relative to the button.
+ *
+ * @param {HTMLElement} menu - The menu element
+ * @param {DOMRect} buttonRect - The button's bounding rect
+ */
+function positionMoveMenu(menu, buttonRect) {
+  menu.style.top = buttonRect.bottom + 8 + "px";
+  menu.style.left = buttonRect.right - menu.offsetWidth + "px";
+}
+
+/**
+ * Adjusts menu position if it goes off screen.
+ *
+ * @param {HTMLElement} menu - The menu element
+ * @param {DOMRect} buttonRect - The button's bounding rect
+ */
+function adjustMenuPosition(menu, buttonRect) {
+  const menuRect = menu.getBoundingClientRect();
+  if (menuRect.right > window.innerWidth) {
+    menu.style.left = window.innerWidth - menuRect.width - 16 + "px";
+  }
+  if (menuRect.left &lt; 0) menu.style.left = "16px";
+  if (menuRect.bottom > window.innerHeight) {
+    menu.style.top = buttonRect.top - menuRect.height - 8 + "px";
+  }
+}
+
+/**
+ * Opens the move menu for a task.
+ *
+ * @param {Event} event - The click event
+ * @param {string} taskId - The ID of the task to move
+ */
+function openMoveMenu(event, taskId) {
+  event.stopPropagation();
+  currentMoveTaskId = taskId;
+  currentMoveTaskStatus = getTaskCurrentStatus(taskId);
+  highlightCurrentStatusOption(currentMoveTaskStatus);
+
+  const menu = document.querySelector(".move-menu");
+  const buttonRect = event.currentTarget.getBoundingClientRect();
+  positionMoveMenu(menu, buttonRect);
+
+  document.getElementById("moveMenuOverlay").classList.add("open");
+  adjustMenuPosition(menu, buttonRect);
+}
+
+/**
+ * Closes the move menu.
+ */
+function closeMoveMenu() {
+  const overlay = document.getElementById("moveMenuOverlay");
+  overlay.classList.remove("open");
+  currentMoveTaskId = null;
+  currentMoveTaskStatus = null;
+}
+
+/**
+ * Moves the current task to a new status.
+ * @param {string} newStatus - The new status to move the task to
+ */
+async function moveTaskToStatus(newStatus) {
+  if (!currentMoveTaskId || newStatus === currentMoveTaskStatus) {
+    closeMoveMenu();
+    return;
+  }
+
+  try {
+    await updateTask(currentMoveTaskId, { status: newStatus });
+    closeMoveMenu();
+    await renderAllTasks();
+  } catch (error) {
+    console.error("Error moving task:", error);
+    alert("Task could not be moved. Please try again.");
+    closeMoveMenu();
+  }
+}
+</code></pre></article></section></div></div></div><div class="search-container" id="PkfLWpAbet" style="display:none"><div class="wrapper" id="iCxFxjkHbP"><button class="icon-button search-close-button" id="VjLlGakifb" aria-label="close search"><svg><use xlink:href="#close-icon"></use></svg></button><div class="search-box-c"><svg><use xlink:href="#search-icon"></use></svg> <input type="text" id="vpcKVYIppa" class="search-input" placeholder="Search..." autofocus></div><div class="search-result-c" id="fWwVHRuDuN"><span class="search-result-c-text">Type anything to view search result</span></div></div></div><div class="mobile-menu-icon-container"><button class="icon-button" id="mobile-menu" data-isopen="false" aria-label="menu"><svg><use xlink:href="#menu-icon"></use></svg></button></div><div id="mobile-sidebar" class="mobile-sidebar-container"><div class="mobile-sidebar-wrapper"><div class="mobile-nav-links"></div><div class="mobile-sidebar-items-c"><div class="sidebar-section-title with-arrow" data-isopen="false" id="sidebar-modules"><div>Modules</div><svg><use xlink:href="#down-icon"></use></svg></div><div class="sidebar-section-children-container"><div class="sidebar-section-children"><a href="module-AddTask_AssignedTo.html">AddTask/AssignedTo</a></div><div class="sidebar-section-children"><a href="module-AddTask_Category.html">AddTask/Category</a></div><div class="sidebar-section-children"><a href="module-AddTask_Main.html">AddTask/Main</a></div><div class="sidebar-section-children"><a href="module-AddTask_Subtasks.html">AddTask/Subtasks</a></div><div class="sidebar-section-children"><a href="module-Authentication_Animation.html">Authentication/Animation</a></div><div class="sidebar-section-children"><a href="module-Authentication_GuestLogin.html">Authentication/GuestLogin</a></div><div class="sidebar-section-children"><a href="module-Authentication_Login.html">Authentication/Login</a></div><div class="sidebar-section-children"><a href="module-Authentication_SignUp.html">Authentication/SignUp</a></div><div class="sidebar-section-children"><a href="module-Board_DragAndDrop.html">Board/DragAndDrop</a></div><div class="sidebar-section-children"><a href="module-Board_ModalAddTask.html">Board/ModalAddTask</a></div><div class="sidebar-section-children"><a href="module-Board_ModalAssignedTo.html">Board/ModalAssignedTo</a></div><div class="sidebar-section-children"><a href="module-Board_ModalCategory.html">Board/ModalCategory</a></div><div class="sidebar-section-children"><a href="module-Board_ModalEdit.html">Board/ModalEdit</a></div><div class="sidebar-section-children"><a href="module-Board_ModalEditSubtasks.html">Board/ModalEditSubtasks</a></div><div class="sidebar-section-children"><a href="module-Board_ModalSubtasks.html">Board/ModalSubtasks</a></div><div class="sidebar-section-children"><a href="module-Board_ModalView.html">Board/ModalView</a></div><div class="sidebar-section-children"><a href="module-Contacts_Main.html">Contacts/Main</a></div><div class="sidebar-section-children"><a href="module-Contacts_Modal.html">Contacts/Modal</a></div><div class="sidebar-section-children"><a href="module-Core_Utilities.html">Core/Utilities</a></div><div class="sidebar-section-children"><a href="module-Database.html">Database</a></div><div class="sidebar-section-children"><a href="module-Rendering_AddTask.html">Rendering/AddTask</a></div><div class="sidebar-section-children"><a href="module-Rendering_Board.html">Rendering/Board</a></div><div class="sidebar-section-children"><a href="module-Rendering_BoardCards.html">Rendering/BoardCards</a></div><div class="sidebar-section-children"><a href="module-Rendering_BoardTask.html">Rendering/BoardTask</a></div><div class="sidebar-section-children"><a href="module-Rendering_Contacts.html">Rendering/Contacts</a></div><div class="sidebar-section-children"><a href="module-Summary.html">Summary</a></div><div class="sidebar-section-children"><a href="module-Templates_AddTask.html">Templates/AddTask</a></div><div class="sidebar-section-children"><a href="module-Templates_Board.html">Templates/Board</a></div><div class="sidebar-section-children"><a href="module-Templates_Contacts.html">Templates/Contacts</a></div><div class="sidebar-section-children"><a href="module-UI_Header.html">UI/Header</a></div><div class="sidebar-section-children"><a href="module-Validation_Contact.html">Validation/Contact</a></div><div class="sidebar-section-children"><a href="module-Validation_FormValidation.html">Validation/FormValidation</a></div><div class="sidebar-section-children"><a href="module-Validation_Helpers.html">Validation/Helpers</a></div><div class="sidebar-section-children"><a href="module-Validation_SignUp.html">Validation/SignUp</a></div><div class="sidebar-section-children"><a href="module-Validation_Task.html">Validation/Task</a></div></div><div class="sidebar-section-title with-arrow" data-isopen="false" id="sidebar-global"><div>Global</div><svg><use xlink:href="#down-icon"></use></svg></div><div class="sidebar-section-children-container"><div class="sidebar-section-children"><a href="global.html#initLoginPage">initLoginPage</a></div></div></div><div class="mobile-navbar-actions"><div class="navbar-right-item"><button class="icon-button search-button" aria-label="open-search"><svg><use xlink:href="#search-icon"></use></svg></button></div><div class="navbar-right-item"><button class="icon-button theme-toggle" aria-label="toggle-theme"><svg><use class="theme-svg-use" xlink:href="#light-theme-icon"></use></svg></button></div><div class="navbar-right-item"><button class="icon-button font-size" aria-label="change-font-size"><svg><use xlink:href="#font-size-icon"></use></svg></button></div></div></div></div><script type="text/javascript" src="scripts/core.min.js"></script><script src="scripts/search.min.js" defer="defer"></script><script src="scripts/third-party/fuse.js" defer="defer"></script><script type="text/javascript">var tocbotInstance=tocbot.init({tocSelector:"#eed4d2a0bfd64539bb9df78095dec881",contentSelector:".main-content",headingSelector:"h1, h2, h3",hasInnerContainers:!0,scrollContainer:".main-content",headingsOffset:130,onClick:bringLinkToView})</script></body></html>
