@@ -10,7 +10,7 @@
  * `${BASE_URL}/users.json`.
  */
 const BASE_URL =
-  "https://join-96f67-default-rtdb.europe-west1.firebasedatabase.app";
+  "https://join-55891-default-rtdb.europe-west1.firebasedatabase.app";
 
 /**
  * Creates a new task in the Firebase database.
